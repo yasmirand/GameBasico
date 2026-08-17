@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cnjoq1f58rerr"]
+
+[ext_resource type="Texture2D" uid="uid://oa6fhiow0oa4" path="res://img/Tiles/tile_0068.png" id="1_81842"]
+[ext_resource type="Script" uid="uid://c6bspev2yvp52" path="res://Scenes/Espinhos.gd" id="1_jb3vm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwgq6"]
+size = Vector2(36, 9)
+
+[node name="Espinhos" type="Area2D" unique_id=223644436]
+script = ExtResource("1_jb3vm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=168720099]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_uwgq6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=235066398]
+position = Vector2(9, 0)
+texture = ExtResource("1_81842")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1357629175]
+position = Vector2(-9, 0)
+texture = ExtResource("1_81842")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="tree_exited" from="." to="." method="_on_tree_exited"]
